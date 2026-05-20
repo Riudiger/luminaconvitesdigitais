@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -279,6 +280,274 @@ footer { position:relative; z-index:1; border-top:1px solid rgba(14,165,233,0.2)
 .mobile-nav-overlay a { font-family:'Nunito',sans-serif; font-size:1.8rem; font-weight:800; color:var(--deep); text-decoration:none; transition:color 0.3s; }
 .mobile-nav-overlay a:hover { color:var(--purple); }
 
+/* ===== ENVELOPE SCENE (hero - floating clickable envelope) ===== */
+.envelope-scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.env-wrap {
+  position: relative;
+  perspective: 1200px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 2.8s forwards;
+  cursor: pointer;
+}
+
+.envelope {
+  position: relative;
+  width: 340px;
+  height: 240px;
+  transform-style: preserve-3d;
+  animation: envFloat 5s ease-in-out infinite 3.8s;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+.env-wrap:hover .envelope {
+  filter: drop-shadow(0 20px 40px rgba(14,165,233,0.35));
+  transform: scale(1.04);
+}
+
+@keyframes envFloat {
+  0%,100% { transform: translateY(0) rotate(-1.5deg); }
+  50%      { transform: translateY(-16px) rotate(1deg); }
+}
+
+.env-body {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #ffffff 0%, #e0f2fe 100%);
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(14,165,233,0.2), 0 0 0 1.5px rgba(14,165,233,0.18);
+  overflow: hidden;
+}
+
+.env-bottom-left {
+  position: absolute; bottom: 0; left: 0;
+  width: 0; height: 0; border-style: solid;
+  border-width: 0 0 120px 170px;
+  border-color: transparent transparent #bae6fd transparent;
+}
+.env-bottom-right {
+  position: absolute; bottom: 0; right: 0;
+  width: 0; height: 0; border-style: solid;
+  border-width: 0 170px 120px 0;
+  border-color: transparent transparent #bae6fd transparent;
+}
+.env-center-fold {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 120px;
+  background: #dbeafe;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+.env-flap {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 130px;
+  z-index: 4;
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 85%);
+}
+.env-seal {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px; height: 52px;
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: 0 4px 18px rgba(14,165,233,0.4);
+  z-index: 6;
+}
+.env-label {
+  position: absolute; bottom: 24px; left: 50%;
+  transform: translateX(-50%);
+  text-align: center; z-index: 5;
+}
+.env-label-to {
+  font-size: 0.62rem; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: #7dd3fc; margin-bottom: 2px;
+}
+.env-label-name {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.15rem; font-weight: 800; color: #0c4a6e;
+}
+.env-click-hint {
+  position: absolute; bottom: -2.8rem; left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.72rem; font-weight: 700;
+  color: #0284c7; letter-spacing: 0.06em;
+  white-space: nowrap;
+  display: flex; align-items: center; gap: 0.4rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 3.6s forwards;
+}
+.env-click-hint::before { content: '👆'; font-size: 0.9rem; }
+
+/* ===== INVITE MODAL (fullscreen overlay, center) ===== */
+.invite-modal-overlay {
+  position: fixed; inset: 0; z-index: 8000;
+  background: rgba(12,74,110,0.7);
+  backdrop-filter: blur(18px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+.invite-modal-overlay.open {
+  opacity: 1; visibility: visible;
+}
+
+.invite-modal-box {
+  position: relative;
+  width: min(520px, 92vw);
+  background: white;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 40px 120px rgba(14,165,233,0.3);
+  transform: scale(0.85) translateY(30px);
+  transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+  perspective: 1200px;
+}
+.invite-modal-overlay.open .invite-modal-box {
+  transform: scale(1) translateY(0);
+}
+
+/* Envelope inside modal */
+.imod-envelope {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  background: linear-gradient(160deg, #ffffff, #e0f2fe);
+  overflow: hidden;
+  border-radius: 0;
+}
+.imod-env-bottom-left {
+  position: absolute; bottom: 0; left: 0;
+  width: 0; height: 0; border-style: solid;
+  border-width: 0 0 110px 260px;
+  border-color: transparent transparent #bae6fd transparent;
+}
+.imod-env-bottom-right {
+  position: absolute; bottom: 0; right: 0;
+  width: 0; height: 0; border-style: solid;
+  border-width: 0 260px 110px 0;
+  border-color: transparent transparent #bae6fd transparent;
+}
+.imod-env-center-fold {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 110px; background: #dbeafe;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+.imod-env-flap {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 130px;
+  background: linear-gradient(180deg, #7dd3fc, #bae6fd);
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  z-index: 4;
+  transform-origin: top center;
+  transition: transform 0.9s cubic-bezier(0.4,0,0.2,1);
+}
+.imod-env-flap.open { transform: rotateX(-175deg); }
+
+.imod-env-seal {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 54px; height: 54px;
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 20px rgba(14,165,233,0.45);
+  z-index: 6;
+  transition: transform 0.4s ease, opacity 0.3s ease;
+}
+.imod-env-seal.hidden {
+  transform: translate(-50%,-50%) scale(0); opacity: 0;
+}
+.imod-env-label {
+  position: absolute; bottom: 20px; left: 50%;
+  transform: translateX(-50%);
+  text-align: center; z-index: 3;
+  transition: opacity 0.3s ease;
+}
+.imod-env-label.hidden { opacity: 0; }
+.imod-env-label-to {
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: #7dd3fc; margin-bottom: 3px;
+}
+.imod-env-label-name {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.25rem; font-weight: 800; color: #0c4a6e;
+}
+
+/* Card inside modal rising */
+.imod-card-wrap {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%) translateY(100%);
+  width: 84%;
+  height: 520px;
+  z-index: 5;
+  transition: transform 1s cubic-bezier(0.16,1,0.3,1), opacity 0.6s ease;
+  opacity: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(14,165,233,0.25);
+}
+.imod-card-wrap.risen {
+  transform: translateX(-50%) translateY(-240px);
+  opacity: 1;
+}
+.imod-card-iframe {
+  width: 200%; height: 200%;
+  border: none;
+  transform: scale(0.5);
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+.imod-actions {
+  padding: 1.4rem 2rem;
+  display: flex; gap: 0.8rem; justify-content: center; align-items: center;
+  flex-wrap: wrap;
+  background: white;
+  position: relative; z-index: 10;
+}
+
+.imod-close {
+  position: absolute; top: 1rem; right: 1rem;
+  width: 36px; height: 36px; z-index: 20;
+  background: white; border: none;
+  border-radius: 50%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; color: #0284c7;
+  box-shadow: 0 2px 12px rgba(14,165,233,0.2);
+  transition: all 0.2s ease;
+}
+.imod-close:hover { background: #e0f2fe; transform: scale(1.1); }
+
+/* sparkles */
+.sparkle {
+  position: fixed;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 9000;
+}
+.sparkle.pop {
+  animation: sparklePop 0.8s ease forwards;
+}
+@keyframes sparklePop {
+  0%   { transform: scale(0); opacity: 1; }
+  100% { transform: scale(1.4) translate(var(--tx), var(--ty)); opacity: 0; }
+}
+
 /* RESPONSIVE */
 @media(max-width:1024px){
   nav { padding:1.2rem 2rem; }
@@ -379,38 +648,42 @@ footer { position:relative; z-index:1; border-top:1px solid rgba(14,165,233,0.2)
   </div>
 
   <div class="hero-visual">
-    <div style="position:relative;">
-      <div class="hero-invite-float" id="heroInvite3d">
-        <div class="invite-deco-top"></div>
-        <div class="invite-deco-bot"></div>
-        <div class="invite-float-inner">
-          <div class="ifloat-dots">
-            <div class="ifloat-dot" style="background:var(--purple);"></div>
-            <div class="ifloat-dot" style="background:var(--pink);"></div>
-            <div class="ifloat-dot" style="background:var(--sky);"></div>
+    <div class="envelope-scene">
+
+      <!-- Floating envelope (click to open) -->
+      <div class="env-wrap" id="envWrap" onclick="openInviteModal()">
+        <div class="envelope">
+          <div class="env-body">
+            <div class="env-bottom-left"></div>
+            <div class="env-bottom-right"></div>
+            <div class="env-center-fold"></div>
+            <div class="env-flap"></div>
+            <div class="env-seal"><span>💌</span></div>
+            <div class="env-label">
+              <div class="env-label-to">Para você</div>
+              <div class="env-label-name">Valentina 🎀</div>
+            </div>
           </div>
-          <div class="ifloat-line"></div>
-          <div class="ifloat-sub">Convite Digital 3D</div>
-          <div class="ifloat-name">Sofia — 15 Anos</div>
-          <div class="ifloat-sub">Debutante Premium</div>
-          <div class="ifloat-line"></div>
-          <div class="ifloat-date">15 de Setembro de 2025</div>
         </div>
+        <div class="env-click-hint">Clique para abrir o convite</div>
       </div>
-      <div class="float-mini float-mini-1">
-        <div class="float-mini-icon" style="background:linear-gradient(135deg,#ede9fe,#f3e8ff);">🎉</div>
+
+      <!-- floating mini badges -->
+      <div class="float-mini float-mini-1" style="opacity:0;transition:opacity 0.5s ease 3.6s;">
+        <div class="float-mini-icon" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd);">🎉</div>
         <div>
           <div style="font-size:0.72rem;font-weight:800;color:var(--deep);">Animação 3D</div>
           <div style="font-size:0.65rem;color:var(--text-muted);font-weight:600;">inclusa no convite</div>
         </div>
       </div>
-      <div class="float-mini float-mini-2">
+      <div class="float-mini float-mini-2" style="opacity:0;transition:opacity 0.5s ease 3.9s;">
         <div class="float-mini-icon" style="background:linear-gradient(135deg,#dcfce7,#d1fae5);">✅</div>
         <div>
           <div style="font-size:0.72rem;font-weight:800;color:var(--deep);">Entregue em 24h</div>
           <div style="font-size:0.65rem;color:var(--text-muted);font-weight:600;">via WhatsApp</div>
         </div>
       </div>
+
     </div>
   </div>
 
@@ -643,7 +916,50 @@ footer { position:relative; z-index:1; border-top:1px solid rgba(14,165,233,0.2)
   </a>
 </div>
 
+<!-- INVITE MODAL -->
+<div class="invite-modal-overlay" id="inviteModal" onclick="handleInviteModalClick(event)">
+  <div class="invite-modal-box" id="inviteModalBox">
+    <button class="imod-close" onclick="closeInviteModal()">✕</button>
+
+    <!-- envelope inside modal -->
+    <div class="imod-envelope" style="perspective:1200px;">
+      <div class="imod-env-bottom-left"></div>
+      <div class="imod-env-bottom-right"></div>
+      <div class="imod-env-center-fold"></div>
+      <div class="imod-env-flap" id="imodFlap"></div>
+      <div class="imod-env-seal" id="imodSeal"><span>💌</span></div>
+      <div class="imod-env-label" id="imodLabel">
+        <div class="imod-env-label-to">Para você</div>
+        <div class="imod-env-label-name">Valentina 🎀</div>
+      </div>
+      <!-- card rising -->
+      <div class="imod-card-wrap" id="imodCard">
+        <iframe
+          src="https://riudiger.github.io/convitevalentina/"
+          class="imod-card-iframe"
+          title="Convite Valentina"
+          scrolling="no"
+          frameborder="0"
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- action buttons (hidden until card rises) -->
+    <div class="imod-actions" id="imodActions" style="opacity:0;transition:opacity 0.5s ease;">
+      <a href="https://riudiger.github.io/convitevalentina/" target="_blank" class="btn-primary" style="font-size:0.85rem;padding:0.7rem 1.6rem;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Abrir convite completo
+      </a>
+      <a href="https://wa.me/5511999999999?text=Olá!%20Quero%20um%20convite%20igual%20ao%20da%20Valentina!" target="_blank" class="btn-whatsapp" style="font-size:0.85rem;padding:0.7rem 1.4rem;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Quero o meu!
+      </a>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL -->
+
 <div class="modal-overlay" id="modal">
   <div class="modal-box" id="modalBox">
     <button class="modal-close" onclick="closeModal()">✕</button>
@@ -734,7 +1050,71 @@ document.querySelectorAll('a,button,.invite-card,.gtab,.diff-item,.about-feat').
 });
 
 // ===== LOADER =====
-setTimeout(()=>{ document.getElementById('loader').classList.add('hidden'); document.getElementById('heroInvite3d').classList.add('visible'); }, 2200);
+setTimeout(()=>{
+  document.getElementById('loader').classList.add('hidden');
+  document.querySelectorAll('.float-mini').forEach(el=>{ el.style.opacity='1'; });
+}, 2200);
+
+// ===== INVITE MODAL =====
+let inviteOpened = false;
+function openInviteModal() {
+  const overlay = document.getElementById('inviteModal');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (!inviteOpened) {
+    inviteOpened = true;
+    // Step 1: shake seal
+    const seal = document.getElementById('imodSeal');
+    let s = 0;
+    const shk = setInterval(()=>{
+      seal.style.transform = `translate(-50%,-50%) rotate(${s%2===0?8:-8}deg)`;
+      s++;
+      if(s>5){ clearInterval(shk); seal.style.transform='translate(-50%,-50%)'; }
+    }, 90);
+    // Step 2: hide seal + open flap
+    setTimeout(()=>{
+      seal.classList.add('hidden');
+      document.getElementById('imodLabel').classList.add('hidden');
+      document.getElementById('imodFlap').classList.add('open');
+      // Step 3: card rises
+      setTimeout(()=>{
+        document.getElementById('imodCard').classList.add('risen');
+        // show buttons
+        setTimeout(()=>{
+          document.getElementById('imodActions').style.opacity = '1';
+        }, 600);
+        // sparkles
+        const box = document.getElementById('inviteModalBox').getBoundingClientRect();
+        const cx = box.left + box.width/2;
+        const cy = box.top + box.height/2;
+        const colors = ['#fbbf24','#f472b6','#34d399','#38bdf8','#a78bfa','#fb7185'];
+        for(let i=0;i<16;i++){
+          const sp = document.createElement('div');
+          sp.className = 'sparkle';
+          sp.style.background = colors[i%colors.length];
+          const angle = (i/16)*Math.PI*2;
+          const dist = 80 + Math.random()*80;
+          sp.style.setProperty('--tx', Math.cos(angle)*dist+'px');
+          sp.style.setProperty('--ty', Math.sin(angle)*dist+'px');
+          sp.style.left = cx + 'px';
+          sp.style.top = cy + 'px';
+          sp.style.animationDelay = (i*0.04)+'s';
+          document.body.appendChild(sp);
+          setTimeout(()=>sp.classList.add('pop'), 20+i*40);
+          setTimeout(()=>sp.remove(), 900+i*40);
+        }
+      }, 700);
+    }, 700);
+  }
+}
+function closeInviteModal() {
+  document.getElementById('inviteModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function handleInviteModalClick(e) {
+  if(e.target === document.getElementById('inviteModal')) closeInviteModal();
+}
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeInviteModal(); });
 
 // ===== NAVBAR =====
 window.addEventListener('scroll',()=>{ document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60); });
