@@ -531,6 +531,29 @@ footer { position:relative; z-index:1; border-top:1px solid rgba(14,165,233,0.2)
 }
 .imod-close:hover { background: #e0f2fe; transform: scale(1.1); }
 
+.card-view-live {
+  position: absolute;
+  top: 0.8rem; right: 0.8rem;
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  background: rgba(255,255,255,0.22);
+  backdrop-filter: blur(8px);
+  color: white;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.68rem; font-weight: 800;
+  padding: 0.38rem 0.85rem;
+  border-radius: 50px;
+  text-decoration: none;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  z-index: 10;
+  transition: all 0.25s ease;
+  letter-spacing: 0.02em;
+}
+.card-view-live:hover {
+  background: rgba(255,255,255,0.38);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
 /* sparkles */
 .sparkle {
   position: fixed;
@@ -983,14 +1006,22 @@ footer { position:relative; z-index:1; border-top:1px solid rgba(14,165,233,0.2)
 <script>
 // ===== DATA =====
 const invites = [
-  { id:1, cat:'casamento', name:'Isabella & Rafael', subtitle:'Casamento de Luxo', desc:'Convite sofisticado com animacoes de petalas douradas, musica ambiente e design elegante. Perfeito para celebrar o amor com requinte e beleza.', features:['Animacao de petalas','Musica personalizada','Foto do casal','Contagem regressiva','Mapa do local','RSVP online'], grad:'linear-gradient(135deg,#6c3fc5,#9b72ef)', emoji:'💍', tag:'Casamento', badgeBg:'#6c3fc5' },
-  { id:2, cat:'debutante', name:'Sofia — 15 Anos', subtitle:'Debutante Premium', desc:'Convite deslumbrante com efeitos de estrelas, rosas animadas e paleta em rose gold. Uma experiencia visual digna de princesa.', features:['Chuva de estrelas','Rosas animadas 3D','Paleta rose gold','Galeria de fotos','Video de apresentacao','Confirmacao digital'], grad:'linear-gradient(135deg,#f472b6,#ec4899)', emoji:'👑', tag:'Debutante', badgeBg:'#ec4899' },
-  { id:3, cat:'infantil', name:'Miguel — 1 Aninho', subtitle:'Cha de Bebê Especial', desc:'Convite encantador e moderno para o primeiro aniversario, com personagens animados e muita magia. Os pais e convidados vao adorar.', features:['Personagem 3D animado','Cores personalizadas','Musica tema','Galeria do bebe','Info do evento','Design moderno'], grad:'linear-gradient(135deg,#38bdf8,#0ea5e9)', emoji:'🎂', tag:'Infantil', badgeBg:'#0ea5e9' },
-  { id:4, cat:'cha', name:'Sera Menino ou Menina', subtitle:'Cha Revelacao Interativo', desc:'Convite interativo para a revelacao mais esperada do ano. Com animacoes surpresa, confetes digitais e o grande momento revelado cinematograficamente.', features:['Revelacao interativa','Confetes coloridos','Contagem regressiva','Botao de revelacao','Compartilhamento social','Design neutro'], grad:'linear-gradient(135deg,#a78bfa,#7c3aed)', emoji:'🎀', tag:'Cha Revelacao', badgeBg:'#7c3aed' },
-  { id:5, cat:'batizado', name:'Pedro Lucas', subtitle:'Batizado e Bencao', desc:'Convite delicado e espiritual para o sacramento do batismo, com elementos sagrados animados e paleta em azul celeste e branco perola.', features:['Cruz animada 3D','Paleta celeste','Texto personalizado','Foto da crianca','Info da cerimonia','Design espiritual'], grad:'linear-gradient(135deg,#34d399,#10b981)', emoji:'✝️', tag:'Batizado', badgeBg:'#10b981' },
-  { id:6, cat:'adulto', name:'Marcos — 40 Anos', subtitle:'Aniversario Adulto Premium', desc:'Convite premium com visual sofisticado, tipografia elegante e efeitos de champagne borbulhando. Moderno e impactante.', features:['Champagne animado','Design sofisticado','Tipografia exclusiva','Fotos do aniversariante','Info do evento','Confirmacao digital'], grad:'linear-gradient(135deg,#fbbf24,#f59e0b)', emoji:'🥂', tag:'Aniversario', badgeBg:'#f59e0b' },
-  { id:7, cat:'luxo', name:'Gala Exclusive', subtitle:'Luxo Premium', desc:'O convite mais exclusivo da colecao. Efeitos holograficos, particulas de ouro e design que rivaliza com producoes de alto nivel mundial.', features:['Efeitos holograficos','Particulas de ouro','Video cinematografico','Design assinado','Experiencia premium','Personalizacao total'], grad:'linear-gradient(135deg,#1a1440,#2d1d6e)', emoji:'💎', tag:'Luxo', badgeBg:'#2d1d6e' },
-  { id:8, cat:'casamento', name:'Valentina & Lucas', subtitle:'Boho Chic', desc:'Convite romantico estilo boho chic com flores silvestres animadas, paleta terrosa e textura artesanal em 3D.', features:['Flores silvestres','Textura artesanal','Paleta romantica','Musica acustica','Contagem regressiva','RSVP digital'], grad:'linear-gradient(135deg,#fb7185,#f43f5e)', emoji:'🌸', tag:'Casamento', badgeBg:'#f43f5e' },
+  { id:1, cat:'casamento', name:'Isabella & Rafael', subtitle:'Casamento de Luxo', desc:'Convite sofisticado com animacoes de petalas douradas, musica ambiente e design elegante. Perfeito para celebrar o amor com requinte e beleza.', features:['Animacao de petalas','Musica personalizada','Foto do casal','Contagem regressiva','Mapa do local','RSVP online'], grad:'linear-gradient(135deg,#6c3fc5,#9b72ef)', emoji:'💍', tag:'Casamento', badgeBg:'#6c3fc5',
+    url:'https://riudiger.github.io/convitevalentina/' },
+  { id:2, cat:'debutante', name:'Sofia — 15 Anos', subtitle:'Debutante Premium', desc:'Convite deslumbrante com efeitos de estrelas, rosas animadas e paleta em rose gold. Uma experiencia visual digna de princesa.', features:['Chuva de estrelas','Rosas animadas 3D','Paleta rose gold','Galeria de fotos','Video de apresentacao','Confirmacao digital'], grad:'linear-gradient(135deg,#f472b6,#ec4899)', emoji:'👑', tag:'Debutante', badgeBg:'#ec4899',
+    url:'https://riudiger.github.io/convitevalentina/' },
+  { id:3, cat:'infantil', name:'Miguel — 1 Aninho', subtitle:'Cha de Bebê Especial', desc:'Convite encantador e moderno para o primeiro aniversario, com personagens animados e muita magia. Os pais e convidados vao adorar.', features:['Personagem 3D animado','Cores personalizadas','Musica tema','Galeria do bebe','Info do evento','Design moderno'], grad:'linear-gradient(135deg,#38bdf8,#0ea5e9)', emoji:'🎂', tag:'Infantil', badgeBg:'#0ea5e9',
+    url:'https://riudiger.github.io/convitevalentina/' },
+  { id:4, cat:'cha', name:'Sera Menino ou Menina', subtitle:'Cha Revelacao Interativo', desc:'Convite interativo para a revelacao mais esperada do ano. Com animacoes surpresa, confetes digitais e o grande momento revelado cinematograficamente.', features:['Revelacao interativa','Confetes coloridos','Contagem regressiva','Botao de revelacao','Compartilhamento social','Design neutro'], grad:'linear-gradient(135deg,#a78bfa,#7c3aed)', emoji:'🎀', tag:'Cha Revelacao', badgeBg:'#7c3aed',
+    url:'https://riudiger.github.io/convitevalentina/' },
+  { id:5, cat:'batizado', name:'Pedro Lucas', subtitle:'Batizado e Bencao', desc:'Convite delicado e espiritual para o sacramento do batismo, com elementos sagrados animados e paleta em azul celeste e branco perola.', features:['Cruz animada 3D','Paleta celeste','Texto personalizado','Foto da crianca','Info da cerimonia','Design espiritual'], grad:'linear-gradient(135deg,#34d399,#10b981)', emoji:'✝️', tag:'Batizado', badgeBg:'#10b981',
+    url:'https://riudiger.github.io/convitevalentina/' },
+  { id:6, cat:'adulto', name:'Marcos — 40 Anos', subtitle:'Aniversario Adulto Premium', desc:'Convite premium com visual sofisticado, tipografia elegante e efeitos de champagne borbulhando. Moderno e impactante.', features:['Champagne animado','Design sofisticado','Tipografia exclusiva','Fotos do aniversariante','Info do evento','Confirmacao digital'], grad:'linear-gradient(135deg,#fbbf24,#f59e0b)', emoji:'🥂', tag:'Aniversario', badgeBg:'#f59e0b',
+    url:'https://riudiger.github.io/convitevalentina/' },
+  { id:7, cat:'luxo', name:'Gala Exclusive', subtitle:'Luxo Premium', desc:'O convite mais exclusivo da colecao. Efeitos holograficos, particulas de ouro e design que rivaliza com producoes de alto nivel mundial.', features:['Efeitos holograficos','Particulas de ouro','Video cinematografico','Design assinado','Experiencia premium','Personalizacao total'], grad:'linear-gradient(135deg,#1a1440,#2d1d6e)', emoji:'💎', tag:'Luxo', badgeBg:'#2d1d6e',
+    url:'https://riudiger.github.io/convitevalentina/' },
+  { id:8, cat:'casamento', name:'Valentina & Lucas', subtitle:'Boho Chic', desc:'Convite romantico estilo boho chic com flores silvestres animadas, paleta terrosa e textura artesanal em 3D.', features:['Flores silvestres','Textura artesanal','Paleta romantica','Musica acustica','Contagem regressiva','RSVP digital'], grad:'linear-gradient(135deg,#fb7185,#f43f5e)', emoji:'🌸', tag:'Casamento', badgeBg:'#f43f5e',
+    url:'https://riudiger.github.io/convitevalentina/' },
 ];
 
 // real Unsplash face photos (portrait/face seed)
@@ -1144,11 +1175,15 @@ function buildGallery(filter='todos'){
           <div class="card-invite-name">${inv.name}</div>
           <div class="card-invite-detail">${inv.subtitle}</div>
         </div>
+        ${inv.url ? `<a href="${inv.url}" target="_blank" class="card-view-live" onclick="event.stopPropagation()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Ver convite
+        </a>` : ''}
       </div>
       <div class="card-info">
         <div class="card-info-left"><h3>${inv.name}</h3><p>${inv.tag}</p></div>
         <div class="card-actions">
-          <button class="card-btn card-btn-view" onclick="openModal(${inv.id})">Visualizar</button>
+          <button class="card-btn card-btn-view" onclick="openModal(${inv.id})">Detalhes</button>
           <a href="https://wa.me/5511999999999?text=Olá!%20Quero%20o%20convite%20${encodeURIComponent(inv.name)}" target="_blank" class="card-btn card-btn-req">Solicitar</a>
         </div>
       </div>`;
@@ -1177,11 +1212,28 @@ function openModal(id){
       <div style="font-size:0.65rem;font-weight:800;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.8);">${inv.tag}</div>
       <div style="font-family:'Nunito',sans-serif;font-size:2rem;font-weight:800;color:white;text-shadow:0 2px 10px rgba(0,0,0,0.15);">${inv.name}</div>
       <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.1em;color:rgba(255,255,255,0.7);text-transform:uppercase;">${inv.subtitle}</div>
+      ${inv.url ? `<a href="${inv.url}" target="_blank" style="display:inline-flex;align-items:center;gap:0.4rem;margin-top:0.4rem;background:rgba(255,255,255,0.2);backdrop-filter:blur(8px);color:white;font-family:'Nunito',sans-serif;font-size:0.75rem;font-weight:800;padding:0.45rem 1.1rem;border-radius:50px;text-decoration:none;border:1.5px solid rgba(255,255,255,0.35);transition:all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.35)'" onmouseout="this.style.background='rgba(255,255,255,0.2)'">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Ver convite ao vivo
+      </a>` : ''}
     </div>`;
   document.getElementById('modalBadge').textContent=inv.tag;
   document.getElementById('modalTitle').textContent=inv.name;
   document.getElementById('modalDesc').textContent=inv.desc;
   document.getElementById('modalFeatures').innerHTML=inv.features.map(f=>`<div class="modal-feat">${f}</div>`).join('');
+  // inject Ver Convite button in modal actions
+  const actionsEl = document.getElementById('modal').querySelector('.modal-actions');
+  const existingLiveBtn = actionsEl.querySelector('.modal-live-btn');
+  if(existingLiveBtn) existingLiveBtn.remove();
+  if(inv.url){
+    const liveBtn = document.createElement('a');
+    liveBtn.href = inv.url;
+    liveBtn.target = '_blank';
+    liveBtn.className = 'btn-primary modal-live-btn';
+    liveBtn.style.cssText = 'font-size:0.88rem;padding:0.8rem 1.8rem;';
+    liveBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Ver convite`;
+    actionsEl.insertBefore(liveBtn, actionsEl.firstChild);
+  }
   document.getElementById('modal').classList.add('open');
   document.body.style.overflow='hidden';
 }
